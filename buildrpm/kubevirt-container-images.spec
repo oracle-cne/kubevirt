@@ -13,7 +13,7 @@
 
 Name:           %{_name}-container-images
 Version:        1.10.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Container images for Kubevirt
 License:        Apache-2.0
 Group:          System/Management
@@ -124,6 +124,9 @@ podman save -o libguestfs_tools_image.tar %{registry}/libguestfs-tools-image:%{i
 /usr/local/share/olcne/libguestfs_tools_image.tar
 
 %changelog
+* Wed Dec 16 2026 Oracle Cloud Native Environment Authors <noreply@oracle.com> - 1.10.0-3
+- Rebuild with the staged Yum configuration for container images
+
 * Wed Dec 16 2026 Oracle Cloud Native Environment Authors <noreply@oracle.com> - 1.10.0-2
 - Use the matching KubeVirt release for image builds
 

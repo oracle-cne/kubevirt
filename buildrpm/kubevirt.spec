@@ -5,7 +5,7 @@
 
 Name:		kubevirt
 Version:	1.10.0
-Release:	2%{?dist}
+Release:	3%{?dist}
 Summary:	KubeVirt 
 
 License:	Apache License 2.0
@@ -303,6 +303,9 @@ install -m 775 ./cmd/libguestfs/entrypoint.sh %{buildroot}/entrypoint.sh
 /entrypoint.sh
 
 %changelog
+* Wed Dec 16 2026 Oracle Cloud Native Environment Authors <noreply@oracle.com> - 1.10.0-3
+- Rebuild with the staged Yum configuration for container images
+
 * Wed Dec 16 2026 Oracle Cloud Native Environment Authors <noreply@oracle.com> - 1.10.0-2
 - Build the export server with libnbd development files
 - Support OL8 block status callbacks and compile the launcher monitor as C

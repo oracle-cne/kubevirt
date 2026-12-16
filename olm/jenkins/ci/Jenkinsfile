@@ -19,7 +19,7 @@ olcnePipeline(
   yumOL9Repos: ['ol9_appstream', 'ol9_codeready_builder', 'ol9_developer_EPEL'],
   ol8ModulesToEnable: ['virt:ol'],
   macros: [
-    'build_args':  '-v /etc/yum.repos.d/ol_artifacts.repo:/etc/yum.repos.d/ol_artifacts.repo -v /etc/yum/vars:/etc/yum/vars',
+    'build_args':  '-v %{yumrepoconfig}/yum.conf:/etc/dnf/dnf.conf:ro -v %{yumrepoconfig}/yum.repos.d:/etc/yum.repos.d -v /etc/yum/vars:/etc/yum/vars',
   ],
   platforms: ['ol8', 'ol9'],
   architectures: ['x86_64', 'aarch64'],
