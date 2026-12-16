@@ -5,7 +5,7 @@
 
 Name:		kubevirt
 Version:	1.10.0
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	KubeVirt 
 
 License:	Apache License 2.0
@@ -19,6 +19,7 @@ BuildRequires:	libvirt-devel
 %endif
 BuildRequires:  gcc
 BuildRequires:  glibc-static
+BuildRequires:  libnbd-devel
 BuildRequires:  golang >= 1.20.12
 
 %package -n virtctl
@@ -195,6 +196,9 @@ A set of useful tools for interacting with VM filesystems.
 %setup -q
 
 %build
+%if %{?oraclelinux} == 8
+export CGO_CPPFLAGS="$CGO_CPPFLAGS -I$PWD/buildrpm/ol8"
+%endif
 go build -trimpath=false -tags selinux -ldflags="-X main.version=v%{version}" ./cmd/virt-api
 go build -trimpath=false -tags selinux -ldflags="-X main.version=v%{version}" ./cmd/virt-chroot
 go build -trimpath=false -tags selinux -ldflags="-X main.version=v%{version}" ./cmd/virt-controller
@@ -204,7 +208,7 @@ go build -trimpath=false -tags selinux -ldflags="-X main.version=v%{version}" ./
 %if 0%{?build_handler}
 go build -trimpath=false -tags selinux -ldflags="-X main.version=v%{version}" ./cmd/virt-handler
 %endif
-go build -trimpath=false -tags selinux -ldflags="-X main.version=v%{version}" ./cmd/virt-launcher-monitor
+cc -Wall -Wextra -Werror -static -o virt-launcher-monitor ./cmd/virt-launcher-monitor/main.c
 go build -trimpath=false -tags selinux -ldflags="-X main.version=v%{version}" ./cmd/virt-launcher
 go build -trimpath=false -tags selinux -ldflags="-X main.version=v%{version}" ./cmd/virt-operator
 go build -trimpath=false -tags selinux -ldflags="-X main.version=v%{version}" ./cmd/virt-probe
@@ -299,6 +303,10 @@ install -m 775 ./cmd/libguestfs/entrypoint.sh %{buildroot}/entrypoint.sh
 /entrypoint.sh
 
 %changelog
+* Wed Dec 16 2026 Oracle Cloud Native Environment Authors <noreply@oracle.com> - 1.10.0-2
+- Build the export server with libnbd development files
+- Support OL8 block status callbacks and compile the launcher monitor as C
+
 * Thu Nov 19 2026 Oracle Cloud Native Environment Authors <noreply@oracle.com> - 1.10.0-1
 - Initial Release
 
